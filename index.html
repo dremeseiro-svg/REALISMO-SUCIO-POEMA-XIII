@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROYECTO BULD - REALISMO SUCIO XIII - DANIEL REMESEIRO</title>
+    <style>
+        /* Base Reset & Configuration */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #000000;
+            line-height: 1.3;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .master-container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 10px 15px;
+            background-color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* --- ENCABEZADO PROYECTO BULD --- */
+        .project-header {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 6px;
+        }
+
+        .project-title {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: 2px;
+            margin: 0 0 2px 0;
+            color: #000000;
+        }
+
+        .project-subtitle {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            color: #000000; 
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        /* --- 1. SECCIÓN DE FOTOGRAFÍA --- */
+        .photo-page {
+            width: 100%;
+            margin-bottom: 6px;
+            background-color: #ffffff;
+        }
+
+        .photo-page-bg {
+            width: 100%;
+            background-color: #ffffff;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+
+        .photo-wrapper {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            line-height: 0;
+            max-width: 100%;
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: 58vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .watermark {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 10px;
+            font-family: Arial, sans-serif;
+            letter-spacing: 1px;
+            line-height: 1;
+            pointer-events: none;
+            z-index: 25;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
+        }
+
+        .photo-details-block {
+            width: 100%;
+            margin-top: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5px 3px 5px;
+            border-bottom: 1.5px solid #000000;
+        }
+
+        .photo-details-left-spacer {
+            width: 28px; 
+        }
+
+        .photo-title-center {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #000000;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .zoom-icon-btn {
+            background-color: #000000;
+            width: 28px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 3px;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+
+        .zoom-icon-btn svg {
+            width: 12px;
+            height: 12px;
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* --- 2. NOTA CURATORIAL --- */
+        .curatorial-section {
+            margin-top: 4px;
+            margin-bottom: 6px;
+            padding: 6px 10px;
+            background-color: #fafafa;
+            border-left: 3px solid #000000;
+        }
+
+        .curatorial-title {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+            border-bottom: 1px solid #cccccc;
+            padding-bottom: 2px;
+            color: #000000;
+        }
+
+        .curatorial-text {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 15px;
+            font-style: italic;
+            color: #111111;
+            line-height: 1.3;
+            text-align: justify;
+            margin: 0;
+        }
+
+        .curatorial-text p {
+            margin: 0 0 6px 0;
+        }
+
+        .curatorial-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* --- 3. PIE MAESTRO BULD --- */
+        .second-page-block {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .contact-section {
+            margin-top: 4px;
+            padding-top: 4px;
+            border-top: 1.5px solid #000000;
+        }
+
+        .unified-footer-box {
+            text-align: center;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            color: #000000;
+            line-height: 1.35;
+            letter-spacing: 0.5px;
+        }
+
+        .unified-footer-box a {
+            color: #000000;
+            text-decoration: none;
+        }
+
+        /* BOTÓN WEB ACCIONES */
+        .web-actions-container {
+            text-align: center;
+            margin: 6px 0 0 0;
+        }
+
+        .btn-pdf {
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            padding: 5px 14px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content-wrapper {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .lightbox-img-container {
+            position: relative;
+            max-width: 95vw;
+            max-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #000000;
+            font-size: 45px;
+            font-weight: 100;
+            cursor: pointer;
+            line-height: 1;
+            z-index: 10000;
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 30px; 
+            color: #000000;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            text-align: center;
+            width: 100%;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        /* ADAPTACIÓN RESPONSIVA */
+        @media screen and (max-width: 768px) {
+            .master-container {
+                padding: 8px;
+            }
+
+            .project-title {
+                font-size: 16px;
+            }
+
+            .project-subtitle {
+                font-size: 11px;
+            }
+
+            .photo-wrapper img {
+                max-height: 45vh;
+            }
+
+            .unified-footer-box {
+                font-size: 8.5px;
+            }
+        }
+
+        /* AJUSTES IMPRESIÓN Y PDF */
+        @media print {
+            html, body {
+                height: 100%;
+                overflow: hidden;
+            }
+
+            @page {
+                size: A4 portrait;
+                margin: 4mm 6mm 4mm 6mm;
+            }
+            
+            body { 
+                background-color: #ffffff !important; 
+            }
+
+            .master-container {
+                padding: 0 !important;
+                height: 100% !important;
+                max-height: 100vh !important;
+                justify-content: space-between !important;
+            }
+            
+            .web-actions-container, .lightbox, .zoom-icon-btn, .photo-details-left-spacer { 
+                display: none !important; 
+            }
+
+            .project-header {
+                margin-bottom: 4px !important;
+            }
+
+            .photo-page {
+                margin-bottom: 4px !important;
+            }
+
+            .photo-wrapper img {
+                max-height: 52vh !important;
+            }
+
+            .curatorial-section {
+                border-left: 2px solid #000000 !important;
+                padding: 4px 8px !important;
+                margin-top: 2px !important;
+                margin-bottom: 2px !important;
+            }
+
+            .curatorial-title {
+                font-size: 13px !important;
+            }
+
+            .curatorial-text {
+                font-size: 15px !important;
+                line-height: 1.3 !important;
+            }
+
+            .contact-section {
+                margin-top: 2px !important;
+                padding-top: 2px !important;
+            }
+
+            .second-page-block {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="master-container">
+        
+        <div>
+            <!-- ENCABEZADO PROYECTO BULD -->
+            <header class="project-header">
+                <h1 class="project-title">PROYECTO BULD</h1>
+                <div class="project-subtitle">REALISMO SUCIO XIII</div>
+            </header>
+
+            <!-- BLOQUE PRINCIPAL: FOTOGRAFÍA + NOTA CURATORIAL -->
+            <div class="second-page-block">
+                <!-- 1. IMAGEN -->
+                <div class="photo-page">
+                    <div class="photo-page-bg">
+                        <div class="photo-container">
+                            <div class="photo-wrapper" onclick="openLightbox()">
+                                <img id="main-img" src="image1.jpg" alt="PROYECTO BULD - REALISMO SUCIO XIII">
+                                <div class="watermark">© Daniel Remeseiro</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="photo-details-block">
+                        <div class="photo-details-left-spacer"></div>
+                        <div class="photo-title-center" id="main-img-title">PROYECTO BULD - REALISMO SUCIO XIII</div>
+                        <div class="zoom-icon-btn" onclick="openLightbox()">
+                            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. NOTA CURATORIAL (REALISMO SUCIO XIII) -->
+                <div class="curatorial-section">
+                    <div class="curatorial-title">Nota Curatorial: La metamorfosis del follaje azul</div>
+                    <div class="curatorial-text">
+                        <p>Miro la imagen de este ramaje espectral recortado contra un azul disuelto y me doy cuenta de que la cámara no ha fotografiado un árbol, sino la idea vacilante de un árbol. Si uno pasea por un parque con el teléfono móvil en la mano, la lente se encarga de catalogar cada hoja, cada nervadura y cada mota de polvo con una precisión burocrática que anestesia la mirada. Pero cuando se aplica el método BULD y se presiona el disparador aceptando el movimiento y el desenfoque, la botánica se transforma en psicología. Las ramas del centro se multiplican en pinceladas borrosas, como si la planta hubiese decidido estirarse para tocar el aire en un arrebato de angustia o de placer. Es una fotografía que no afirma nada; simplemente insinúa.</p>
+                        <p>Decía Shelley que la empatía requiere una imaginación activa: la facultad de ponernos en el lugar del otro y sentir un dolor que no es strictly nuestro para así tomar una decisión moral de forma libre. La nitidez tecnológica elimina esa exigencia, ofreciéndonos una realidad premasticada en alta definición donde no queda nada por interpretar. Al desenfocar este bosque y dejar que las sombras oscuras dialoguen con la claridad del cielo, la imagen nos obliga a trabajar. Entre el momento en que se aprieta el obturador y el instante en que miramos el resultado, el ojo debe completar la figura ausente. Reconstruir la rama invisible que el desenfoque ha borrado es exactamente el mismo ejercicio mental que necesitamos para adivinar el alma del vecino.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <!-- 3. PIE MAESTRO OFICIAL BULD -->
+            <footer class="contact-section">
+                <div class="unified-footer-box">
+                    <a href="mailto:dremeseiro@gmail.com">dremeseiro@gmail.com</a> | 
+                    <a href="https://wa.me/" target="_blank">WhatsApp</a> | 
+                    <a href="https://www.danielremeseiro.es" target="_blank">www.danielremeseiro.es</a><br>
+                    © Daniel Remeseiro · PROYECTO BULD · REALISMO SUCIO XIII<br>
+                    A Coruña · Agosto 2026
+                </div>
+            </footer>
+
+            <!-- Botón para Guardar en PDF -->
+            <div class="web-actions-container">
+                <button class="btn-pdf" onclick="window.print()">Guardar PDF</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Visor Lightbox Interactivo -->
+    <div id="lightbox" class="lightbox" onclick="closeLightboxOnBg(event)">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox-content-wrapper">
+            <div class="lightbox-img-container">
+                <img id="lightbox-img" class="lightbox-img" src="" alt="">
+            </div>
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <script>
+        function openLightbox() {
+            const img = document.getElementById('main-img');
+            const title = document.getElementById('main-img-title');
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-caption').innerText = title.innerText;
+            document.getElementById('lightbox').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeLightboxOnBg(event) {
+            if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-content-wrapper')) {
+                closeLightbox();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>
